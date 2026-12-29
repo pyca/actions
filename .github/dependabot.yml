@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # A composite action's own `uses:` are found only in a directory listed.
+    directories:
+      - /
+      - /checkout
+    schedule:
+      interval: weekly
