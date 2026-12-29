@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: $/checkout
+        timeout-minutes: 5
+      - run: test -f checkout/action.yml && test -f README.md
+      - uses: $/checkout
+        timeout-minutes: 5
+        with:
+          path: sparse
+          sparse-checkout: /checkout/
+          sparse-checkout-cone-mode: false
+      - run: test -f sparse/checkout/action.yml && test ! -e sparse/README.md
